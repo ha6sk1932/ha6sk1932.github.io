@@ -485,7 +485,10 @@ function renderScenarios(){
     if (s.character){
       ex.appendChild(document.createTextNode("探索者："));
       ex.appendChild(el("b", null, s.character));
-      if (s.reading) ex.appendChild(document.createTextNode("（" + s.reading + "）"));
+      if (s.reading){
+        ex.appendChild(document.createElement("br"));
+        ex.appendChild(document.createTextNode("（" + s.reading + "）"));
+      }
     } else {
       ex.appendChild(document.createTextNode("探索者未定"));
     }
