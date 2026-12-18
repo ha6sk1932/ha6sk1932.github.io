@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>はるすけ｜TRPGプロフィール・シナリオ記録</title>
+<meta name="description" content="TRPGプレイヤーはるすけのプロフィール、通過シナリオ・探索者記録、使用環境と趣味のページ。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#eef7f6; --ink:#18333a; --muted:#5d7a80; --line:rgba(35,116,122,.18);
+  --glass:rgba(255,255,255,.72); --glass-strong:rgba(255,255,255,.9);
+  --mint:#35c99e; --cyan:#19a7c7; --green:#15946f; --deep:#0d6e77;
+  --shadow:0 18px 45px rgba(24,91,102,.13);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0;color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+  font-size:16px;line-height:1.8;overflow-x:hidden;
+  background:
+    radial-gradient(560px 380px at 88% -60px,rgba(53,201,158,.28),transparent 65%),
+    radial-gradient(640px 460px at -120px 18%,rgba(25,167,199,.22),transparent 65%),
+    radial-gradient(520px 420px at 105% 62%,rgba(124,107,217,.13),transparent 65%),
+    linear-gradient(180deg,#f4fbf9,var(--bg) 520px,#edf5f7);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(rgba(21,148,111,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(21,148,111,.055) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+}
+h1,h2,h3{font-family:"M PLUS Rounded 1c","Zen Kaku Gothic New",sans-serif}
+a{color:var(--deep)}
+button,input{font:inherit}
+button{cursor:pointer;min-height:2.75rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:40;background:rgba(244,251,249,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+.brand{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;margin-right:auto;padding:10px 4px;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brand-dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--mint),var(--cyan));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.72rem;font-weight:800;box-shadow:0 6px 16px rgba(25,167,199,.35)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.93rem;padding:12px;white-space:nowrap;border-radius:999px}
+nav a:hover{background:rgba(53,201,158,.16)}
+header.hero{padding:54px 0 34px}
+.hero-card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:34px;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.55));box-shadow:var(--shadow);padding:clamp(28px,5vw,52px);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hero-card::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-110px;top:-150px;border:1.5px solid rgba(25,167,199,.28);box-shadow:0 0 0 34px rgba(53,201,158,.07),0 0 0 78px rgba(25,167,199,.05);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,48px);align-items:center;position:relative;z-index:1}
+.avatar{width:clamp(132px,22vw,184px);aspect-ratio:1;border-radius:36% 64% 58% 42%/46% 42% 58% 54%;background:linear-gradient(145deg,#dff7ee,#cdeef7 58%,#e4e0ff);border:1px solid rgba(255,255,255,.95);box-shadow:0 20px 42px rgba(24,91,102,.18);display:flex;align-items:center;justify-content:center;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+.avatar svg{width:78%;height:78%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:900;letter-spacing:.12em;color:var(--green);background:rgba(53,201,158,.14);border:1px solid rgba(53,201,158,.3);padding:3px 13px;border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(53,201,158,.2)}
+.hero h1{font-size:clamp(2.5rem,7vw,4.4rem);line-height:1.15;margin:14px 0 2px;font-weight:800;letter-spacing:.02em}
+.handle{margin:0;color:var(--muted);font-weight:700}
+.hero-lead{margin:18px 0 24px;max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:2.9rem;padding:8px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:1.5px solid transparent;transition:transform .16s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(120deg,var(--green),var(--cyan));color:#fff;box-shadow:0 12px 26px rgba(21,148,111,.3)}
+.btn-ghost{background:rgba(255,255,255,.75);border-color:var(--line);color:var(--ink)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 0;padding:0;list-style:none;position:relative;z-index:1}
+.hero-stats li{background:rgba(255,255,255,.66);border:1px solid var(--line);border-radius:18px;padding:13px 16px;text-align:center}
+.hero-stats b{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:1.55rem;line-height:1.25;color:var(--deep)}
+.hero-stats span{font-size:.82rem;color:var(--muted);font-weight:700;white-space:nowrap}
+section{padding:42px 0 6px;scroll-margin-top:72px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:clamp(1.65rem,4vw,2.25rem);margin:0;font-weight:800}
+.sec-head .en{color:var(--green);font-weight:900;letter-spacing:.24em;font-size:.75rem}
+.sec-note{color:var(--muted);margin:0 0 22px;font-size:.95rem;max-width:46em}
+.sec-note.one-line{max-width:none;white-space:nowrap}
+@media (max-width:780px){.sec-note.one-line{white-space:normal;text-wrap:balance}}
+.card{background:var(--glass);border:1px solid rgba(255,255,255,.9);border-radius:var(--radius);box-shadow:0 12px 34px rgba(24,91,102,.09);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:24px 26px}
+.card h3{margin:0 0 12px;font-size:1.18rem;display:flex;align-items:center;gap:10px}
+.card h3::before{content:"";width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--mint),var(--cyan));flex:none;transform:rotate(45deg)}
+.card p{margin:0 0 12px}
+.card p:last-child{margin-bottom:0}
+.profile-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.spec{margin:0;display:grid;gap:10px}
+.spec>div{display:grid;grid-template-columns:9.5em 1fr;gap:14px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.spec>div:last-child{border-bottom:none;padding-bottom:0}
+.spec dt{font-weight:900;color:var(--deep);font-size:.9rem}
+.spec dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:rgba(53,201,158,.13);border:1px solid rgba(53,201,158,.28);color:var(--deep);border-radius:999px;padding:2px 13px;font-size:.88rem;font-weight:700}
+.chips.cyan li{background:rgba(25,167,199,.1);border-color:rgba(25,167,199,.26)}
+.chips.violet li{background:rgba(124,107,217,.1);border-color:rgba(124,107,217,.26);color:#5546a8}
+.archive-tools{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-bottom:8px}
+.search{position:relative}
+.search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);pointer-events:none}
+.search input{width:100%;min-height:3.1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--glass-strong);padding:10px 20px 10px 48px;color:var(--ink);box-shadow:0 8px 24px rgba(24,91,102,.07)}
+.search input:focus{outline:3px solid rgba(53,201,158,.35);border-color:var(--mint)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{border:1.5px solid var(--line);background:rgba(255,255,255,.75);color:var(--ink);border-radius:999px;padding:7px 18px;font-weight:800}
+.filter-btn .n{color:var(--muted);font-size:.82em;margin-left:5px}
+.filter-btn[aria-pressed="true"]{background:linear-gradient(120deg,var(--green),var(--cyan));border-color:transparent;color:#fff;box-shadow:0 10px 22px rgba(21,148,111,.28)}
+.filter-btn[aria-pressed="true"] .n{color:rgba(255,255,255,.85)}
+.result-count{color:var(--muted);font-size:.9rem;font-weight:700;margin:12px 2px 16px}
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.scenario{background:var(--glass);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:16px 18px;box-shadow:0 10px 28px rgba(24,91,102,.08);display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start;transition:transform .16s ease,box-shadow .16s ease}
+.scenario-body{display:flex;flex-direction:column;gap:5px;min-width:0;padding-top:2px}
+.thumb{width:84px;aspect-ratio:3/4;border-radius:14px;flex:none}
+button.thumb{position:relative;padding:0;min-height:0;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#e7f6f0,#dceef6);box-shadow:0 8px 20px rgba(24,91,102,.12)}
+button.thumb:focus-visible{outline:3px solid rgba(53,201,158,.55);outline-offset:2px}
+.thumb img{width:100%;height:100%;display:block;object-fit:cover;object-position:top center}
+.thumb-hint{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);white-space:nowrap;background:rgba(13,60,70,.78);color:#fff;font-size:.68rem;font-weight:800;line-height:1.5;padding:1px 9px;border-radius:999px;opacity:0;transition:opacity .16s ease;pointer-events:none}
+button.thumb:hover .thumb-hint,button.thumb:focus-visible .thumb-hint{opacity:1}
+@media (hover:none){.thumb-hint{opacity:.92}}
+.thumb-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1.5px dashed rgba(35,116,122,.32);background:rgba(255,255,255,.45);color:var(--muted);font-size:.7rem;font-weight:800;letter-spacing:.04em}
+.thumb-empty svg{opacity:.55}
+.scenario:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.scenario .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.status{font-size:.74rem;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:1px 11px}
+.status.done{background:rgba(53,201,158,.16);color:var(--green)}
+.status.planned{background:rgba(124,107,217,.14);color:#5546a8}
+.status.dropped{background:rgba(194,106,74,.14);color:#9c4c2d}
+.ho{font-size:.8rem;font-weight:800;color:var(--cyan);background:rgba(25,167,199,.1);border-radius:7px;padding:0 8px}
+.scenario h3{margin:2px 0 0;font-size:1.12rem;line-height:1.45}
+.explorer{margin:0;color:var(--muted);font-size:.93rem}
+.explorer b{color:var(--ink)}
+dialog.lightbox{border:none;padding:0;background:transparent;width:fit-content;max-width:min(94vw,880px);max-height:calc(100dvh - 24px)}
+dialog.lightbox::backdrop{background:rgba(11,43,50,.74);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.lightbox-inner{background:var(--glass-strong);border:1px solid rgba(255,255,255,.95);border-radius:26px;box-shadow:0 30px 70px rgba(8,40,48,.35);padding:20px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;max-height:calc(100dvh - 24px);overflow:auto;animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.lightbox-inner img{display:block;margin:0 auto;max-width:100%;max-height:calc(100dvh - 215px);object-fit:contain;border-radius:14px;background:linear-gradient(160deg,#eef8f4,#e2f0f6)}
+.lightbox-name{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.25rem;margin:14px 0 0;line-height:1.4}
+.lightbox-meta{color:var(--muted);font-size:.9rem;font-weight:700;margin:2px 0 14px}
+.lightbox-close{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 26px;font-weight:800}
+.lightbox-close:hover{background:rgba(53,201,158,.16)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);background:var(--glass);border:1.5px dashed var(--line);border-radius:20px;padding:36px 20px}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.spec-list{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.spec-list li{padding-left:1.15em;position:relative}
+.spec-list li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:2px;background:var(--mint);transform:rotate(45deg)}
+.spec-list .sub{display:block;color:var(--muted);font-size:.9rem}
+.tools-grid .card h4{margin:18px 0 8px;font-size:.92rem;color:var(--deep)}
+.dice{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.dice-face{width:64px;height:64px;border-radius:18px;background:linear-gradient(145deg,#fff,#dff3ee);border:1.5px solid var(--line);box-shadow:0 10px 24px rgba(24,91,102,.12);display:flex;align-items:center;justify-content:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.5rem;color:var(--deep)}
+.dice-face.rolling{animation:shake .09s infinite alternate}
+@keyframes shake{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-3px)}}
+.dice-btns{display:flex;flex-wrap:wrap;gap:8px}
+.dice-btn{border:1.5px solid rgba(21,148,111,.45);color:var(--green);background:rgba(255,255,255,.7);border-radius:999px;padding:6px 18px;font-weight:900}
+.dice-btn:hover{background:var(--green);color:#fff}
+.dice-result{margin:0;font-weight:700;color:var(--muted)}
+details.guide{background:var(--glass);border:1px solid rgba(255,255,255,.9);border-radius:var(--radius);padding:6px 26px;box-shadow:0 12px 34px rgba(24,91,102,.08)}
+details.guide summary{font-weight:900;cursor:pointer;padding:16px 0;min-height:2.75rem;font-family:"M PLUS Rounded 1c",sans-serif}
+details.guide pre{background:rgba(13,60,70,.92);color:#d8f5ec;border-radius:16px;padding:18px;font-size:.85rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+details.guide code{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+footer{padding:54px 0 42px;color:var(--muted);font-size:.88rem;text-align:center}
+footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}
+footer a{font-weight:700}
+@media (max-width:820px){
+  .profile-grid,.tools-grid{grid-template-columns:1fr}
+  .archive-tools{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  header.hero{padding:30px 0 22px}
+  .hero-grid{grid-template-columns:1fr;justify-items:start;gap:22px}
+  .avatar{width:128px}
+  nav a{padding:12px 8px;font-size:.88rem}
+  .card{padding:20px}
+  .spec>div{grid-template-columns:1fr;gap:2px}
+  .scenario-grid{grid-template-columns:1fr}
+  .scenario{grid-template-columns:72px minmax(0,1fr);gap:13px;padding:14px 15px}
+  .thumb{width:72px}
+  .hero-stats li{padding:11px 6px}
+  .hero-stats b{font-size:1.3rem}
+  .hero-stats span{font-size:.76rem}
+  section{padding-top:34px}
+}
+</style>
+</head>
+<body>
+<nav aria-label="ページ内メニュー">
+  <div class="wrap">
+    <span class="brand"><span class="brand-dot" aria-hidden="true">H</span>はるすけ</span>
+    <a href="#top">トップ</a>
+    <a href="#scenario">シナリオ</a>
+    <a href="#tools">ツール・趣味</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-card">
+      <div class="hero-grid">
+        <div class="avatar" role="img" aria-label="灰色ボブヘアと緑の目をモチーフにした抽象アイコン">
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <path d="M28 96c-4-34 2-62 32-62s36 28 32 62c-10 5-20-3-32-3s-22 8-32 3Z" fill="#9aa7b4"/>
+            <ellipse cx="60" cy="68" rx="24" ry="27" fill="#f6e8dc"/>
+            <path d="M35 66c-2-24 10-38 25-38 17 0 27 15 25 38-7-13-15-20-25-20s-18 7-25 20Z" fill="#7e8b99"/>
+            <path d="M36 58c8-9 16-13 24-13v34c-9 0-17-7-24-21Z" fill="#8795a4"/>
+            <circle cx="71" cy="70" r="4.6" fill="#15946f"/>
+            <circle cx="72.6" cy="68.4" r="1.5" fill="#fff"/>
+            <path d="M64 84c4 3 9 3 13 0" stroke="#b07a63" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M38 112c5-10 13-15 22-15s17 5 22 15" stroke="#31525c" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="94" cy="30" r="4" fill="#35c99e"/>
+            <circle cx="24" cy="42" r="3" fill="#19a7c7"/>
+          </svg>
+        </div>
+        <div>
+          <span class="eyebrow">TRPG PLAYER / VRCHAT</span>
+          <h1>はるすけ</h1>
+          <p class="handle">@Ha6sk_1932</p>
+          <p class="hero-lead">主にクトゥルフ神話TRPG（６版）で遊んでいます。<br />色々と多趣味ですが、広く浅く触る性質です。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://x.com/Ha6sk_1932" target="_blank" rel="noopener">X（@Ha6sk_1932）</a>
+            <a class="btn btn-ghost" href="#scenario">シナリオ記録を見る</a>
+          </div>
+        </div>
+      </div>
+      <ul class="hero-stats" id="hero-stats" aria-label="シナリオ記録の件数"></ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="top">
+  <div class="sec-head"><h2>プロフィール</h2><span class="en">TOP</span></div>
+  <p class="sec-note">一緒に卓を囲む前に知っておいてほしいこと。</p>
+  <div class="profile-grid">
+    <div class="card">
+      <h3>メインのシステム</h3>
+      <p>主にCOC6版で遊んでいます。他システムもふんわりと遊んでみたさはありますが、あまり経験はナシ。</p>
+      <dl class="spec">
+        <div><dt>所持ルルブ・サプリ</dt><dd>CoC6th 基本ルルブ／CoC7th 基本ルルブ／マレモン旧版／クトゥルフ2015</dd></div>
+        <div><dt>形式</dt><dd>ボイセ、半テキ／完テキ</dd></div>
+        <div><dt>使用ツール</dt><dd>ココフォリア／Discord</dd></div>
+        <div><dt>卓可能時間</dt><dd>事前に言って頂けたらその都度合わせます</dd></div>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>GM／PL傾向</h3>
+      <p>PLしかやったことありません。KPも今後やっていきたいけれど、あまり自信はないかな……。</p>
+    </div>
+    <div class="card">
+      <h3>地雷など</h3>
+      <p>シナリオ、創作に関してはあまりありません。ただ、リアル由来の地雷はままあるため、それにあまりに抵触する方はこちらからブロックさせて頂くことがあるかもしれません。</p>
+      <p>基本的にストレスにあまり強くないため、強いストレスが事前にわかっているシナリオや極端に人を選ぶシナリオなどは控えています。</p>
+      <p>グロに対しての耐性があまりありません。イラスト、文章は平気なのですが、リアルな写真やぐちゃついたSE、カットインなどは苦手です。</p>
+    </div>
+    <div class="card">
+      <h3>その他記載</h3>
+      <p>できる限り行わないようにしていますが、精神的・身体的に不調が多い体質のため、急遽リスケを申し出る可能性があります。基本的に体調が極端に悪い時以外はしませんので、何卒よろしくお願い致します。</p>
+      <p>時折通話の音声がループバックする現象が起きることがあります。気付き次第対処していますが、気付いていない場合は遠慮なくお声がけください。</p>
+      <p>まだ半テキ／完テキのセッションに慣れていないため、文章や台詞を考えるのに時間がかかることが多いです。</p>
+    </div>
+  </div>
+</section>
+
+<section id="scenario">
+  <div class="sec-head"><h2>シナリオ・探索者記録</h2><span class="en">SCENARIO ARCHIVE</span></div>
+  <p class="sec-note one-line">通過済み・通過予定・抱え落ちの記録です。シナリオ名、HO、探索者名（読みでもOK）で検索できます。</p>
+  <div class="archive-tools">
+    <div class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#15946f" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="#15946f" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="scenario-search" type="search" placeholder="シナリオ名・HO・探索者名で検索" aria-label="シナリオを検索" />
+    </div>
+    <div class="filters" id="scenario-filters" role="group" aria-label="状態で絞り込み"></div>
+  </div>
+  <p class="result-count" id="result-count" role="status"></p>
+  <ul class="scenario-grid" id="scenario-grid"></ul>
+</section>
+
+<section id="tools">
+  <div class="sec-head"><h2>ツール・趣味</h2><span class="en">TOOLS &amp; HOBBIES</span></div>
+  <p class="sec-note">PC環境と周辺機器、それ以外の趣味について。</p>
+  <div class="tools-grid">
+    <div class="card">
+      <h3>主な使用環境</h3>
+      <ul class="spec-list">
+        <li>デスクトップPC<span class="sub">RTX3070／Core i7-13700F／メモリ64GB</span><span class="sub">モニター二枚／有線LAN接続</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>周辺機器類</h3>
+      <ul class="spec-list">
+        <li>ヘッドセット（G335）</li>
+        <li>VRゴーグル（Quest3、VDにて使用）</li>
+        <li>ハリトラXワイヤレス</li>
+        <li>板タブ（intuos CTL-6100WL）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>その他趣味類</h3>
+      <p>一番ウェイトが大きいのはVRChatです。VRC垢 → <b>@Hal_326</b></p>
+      <h4>ゲーム</h4>
+      <ul class="chips cyan"><li>Overwatch</li><li>Limbus company</li><li>崩壊スターレイル</li></ul>
+      <p style="margin-top:10px">他にも色々遊んでます。</p>
+      <h4>3D弄る系</h4>
+      <p>その他3D弄る系の色々もちょっと触ってます。</p>
+      <ul class="chips violet" style="margin-top:10px"><li>MMD</li><li>Vroid</li><li>Blender</li><li>Unity</li></ul>
+    </div>
+  </div>
+  <div class="card dice" aria-label="ダイスローラー">
+    <div class="dice-face" id="dice-face" aria-hidden="true">?</div>
+    <div>
+      <div class="dice-btns">
+        <button class="dice-btn" type="button" data-dice="1d100">1D100</button>
+        <button class="dice-btn" type="button" data-dice="2d6">2D6</button>
+        <button class="dice-btn" type="button" data-dice="1d20">1D20</button>
+        <button class="dice-btn" type="button" data-dice="1d6">1D6</button>
+      </div>
+      <p class="dice-result" id="dice-result" role="status">ちょっとした運試しにどうぞ。</p>
+    </div>
+  </div>
+</section>
+
+<section id="edit">
+  <div class="sec-head"><h2>編集メモ</h2><span class="en">HOW TO EDIT</span></div>
+  <details class="guide">
+    <summary>シナリオ記録・立ち絵を自分で追加・更新する方法</summary>
+    <p><code>js/data.js</code> の <code>SITE_DATA</code> の <code>scenarios</code> に、1件分のブロックをコピーして増やすだけで一覧・検索・件数表示に自動で反映されます。</p>
+    <pre><code>{ status: "done", title: "シナリオ名", ho: "HO1", character: "探索者名", reading: "よみがな", image: "assets/characters/tansakusha.png" },</code></pre>
+    <p><code>status</code> は <code>"done"</code>（通過済み）／<code>"planned"</code>（通過予定）／<code>"dropped"</code>（抱え落ち）のどれか。HOや探索者が未定のときは <code>ho: ""</code> のように空にしておけば表示されません。継続シナリオは <code>note: "継続"</code> を付けるとバッジが付きます。</p>
+    <h3 style="margin-top:20px">立ち絵の差し込み・差し替え</h3>
+    <p>① 立ち絵の画像ファイル（PNG／JPG／WebP。透過PNGがおすすめ）を <code>assets/characters/</code> フォルダに入れます。ファイル名は半角英数字が安全です（例：<code>assets/characters/shinomiya-kazu.png</code>）。</p>
+    <p>② そのシナリオの <code>image: ""</code> に、ファイルの場所を書きます：<code>image: "assets/characters/shinomiya-kazu.png"</code></p>
+    <p>カードには立ち絵の上部を中心に切り抜いて表示され、クリック（タップ）すると全身表示になります。差し替えは、同じファイル名で上書きするか、<code>image</code> のパスを新しいファイルに書き換えるだけです。<code>image: ""</code> のままなら「立ち絵未設定」の枠が表示されます。</p>
+  </details>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://x.com/Ha6sk_1932" target="_blank" rel="noopener">X @Ha6sk_1932</a>
+      <a href="#top">トップ</a>
+      <a href="#scenario">シナリオ</a>
+      <a href="#tools">ツール・趣味</a>
+    </div>
+    <p>はるすけのTRPGプロフィール・シナリオ記録</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-name">
+  <div class="lightbox-inner">
+    <div id="lightbox-media"></div>
+    <p class="lightbox-name" id="lightbox-name"></p>
+    <p class="lightbox-meta" id="lightbox-meta"></p>
+    <button class="lightbox-close" id="lightbox-close" type="button">閉じる</button>
+  </div>
+</dialog>
+
+<script>
+</script>
+<script src="js/data.js"></script>
+<script>
+/* ============ データはここまで。以下は表示の仕組みです ============ */
+var STATUS_LABEL = { done:"通過済み", planned:"通過予定", dropped:"抱え落ち" };
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function countBy(status){
+  return SITE_DATA.scenarios.filter(function(s){ return s.status === status; }).length;
+}
+var statsBox = document.getElementById("hero-stats");
+[
+  { value: countBy("done"), label: "通過済み" },
+  { value: countBy("planned"), label: "通過予定" },
+  { value: "CoC6", label: "システム" }
+].forEach(function(s){
+  var li = el("li");
+  li.appendChild(el("b", null, String(s.value)));
+  li.appendChild(el("span", null, s.label));
+  statsBox.appendChild(li);
+});
+var grid = document.getElementById("scenario-grid");
+var filtersBox = document.getElementById("scenario-filters");
+var searchInput = document.getElementById("scenario-search");
+var resultCount = document.getElementById("result-count");
+var activeFilter = "all";
+var FILTERS = [
+  { key:"all", label:"すべて", count:SITE_DATA.scenarios.length },
+  { key:"done", label:"通過済み", count:countBy("done") },
+  { key:"planned", label:"通過予定", count:countBy("planned") },
+  { key:"dropped", label:"抱え落ち", count:countBy("dropped") }
+];
+FILTERS.forEach(function(f){
+  var btn = el("button", "filter-btn");
+  btn.type = "button";
+  btn.setAttribute("aria-pressed", f.key === "all" ? "true" : "false");
+  btn.appendChild(document.createTextNode(f.label));
+  btn.appendChild(el("span", "n", String(f.count)));
+  btn.addEventListener("click", function(){
+    activeFilter = f.key;
+    filtersBox.querySelectorAll(".filter-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    renderScenarios();
+  });
+  filtersBox.appendChild(btn);
+});
+function makePlaceholder(){
+  var ph = el("div", "thumb thumb-empty");
+  ph.setAttribute("aria-hidden", "true");
+  ph.innerHTML = '<svg width="30" height="38" viewBox="0 0 30 38" fill="none"><circle cx="15" cy="9" r="6" stroke="currentColor" stroke-width="2"/><path d="M4 35c1.5-7 5.5-10.5 11-10.5S24.5 28 26 35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  ph.appendChild(el("span", null, "立ち絵未設定"));
+  return ph;
+}
+var lightbox = document.getElementById("lightbox");
+var lightboxImg = null;
+function openLightbox(s){
+  if (!lightboxImg){
+    lightboxImg = document.createElement("img");
+    document.getElementById("lightbox-media").appendChild(lightboxImg);
+  }
+  lightboxImg.src = s.image;
+  lightboxImg.alt = (s.character || s.title) + "の立ち絵（全身）";
+  document.getElementById("lightbox-name").textContent =
+    s.character ? s.character + (s.reading ? "（" + s.reading + "）" : "") : s.title;
+  var meta = [s.title];
+  if (s.ho) meta.push(s.ho);
+  meta.push(STATUS_LABEL[s.status]);
+  document.getElementById("lightbox-meta").textContent = meta.join("　／　");
+  if (typeof lightbox.showModal === "function") lightbox.showModal();
+  else lightbox.setAttribute("open", "");
+}
+document.getElementById("lightbox-close").addEventListener("click", function(){
+  lightbox.close();
+});
+lightbox.addEventListener("click", function(e){
+  if (e.target === lightbox) lightbox.close();
+});
+function normalize(str){ return (str || "").toLowerCase().replace(/[\s　]/g, ""); }
+function renderScenarios(){
+  var q = normalize(searchInput.value);
+  var list = SITE_DATA.scenarios.filter(function(s){
+    if (activeFilter !== "all" && s.status !== activeFilter) return false;
+    if (!q) return true;
+    var hay = normalize(s.title + " " + s.ho + " " + s.character + " " + s.reading + " " + (s.note || ""));
+    return hay.indexOf(q) !== -1;
+  });
+  grid.innerHTML = "";
+  resultCount.textContent = list.length + "件を表示中" + (q ? "（「" + searchInput.value.trim() + "」で検索）" : "");
+  if (!list.length){
+    grid.appendChild(el("li", "empty", "条件に合うシナリオが見つかりませんでした。検索ワードを変えてみてください。"));
+    return;
+  }
+  list.forEach(function(s){
+    var card = el("li", "scenario");
+    if (s.image){
+      var thumbBtn = el("button", "thumb");
+      thumbBtn.type = "button";
+      thumbBtn.setAttribute("aria-label", (s.character || s.title) + "の立ち絵を全身表示");
+      var thumbImg = document.createElement("img");
+      thumbImg.src = s.image;
+      thumbImg.alt = (s.character || s.title) + "の立ち絵";
+      thumbImg.loading = "lazy";
+      thumbImg.addEventListener("error", function(){
+        thumbBtn.replaceWith(makePlaceholder());
+      });
+      thumbBtn.appendChild(thumbImg);
+      thumbBtn.appendChild(el("span", "thumb-hint", "全身を見る"));
+      thumbBtn.addEventListener("click", function(){ openLightbox(s); });
+      card.appendChild(thumbBtn);
+    } else {
+      card.appendChild(makePlaceholder());
+    }
+    var body = el("div", "scenario-body");
+    var top = el("div", "top");
+    top.appendChild(el("span", "status " + s.status, STATUS_LABEL[s.status]));
+    if (s.note) top.appendChild(el("span", "ho", s.note));
+    if (s.ho) top.appendChild(el("span", "ho", s.ho));
+    body.appendChild(top);
+    body.appendChild(el("h3", null, s.title));
+    var ex = el("p", "explorer");
+    if (s.character){
+      ex.appendChild(document.createTextNode("探索者："));
+      ex.appendChild(el("b", null, s.character));
+      if (s.reading) ex.appendChild(document.createTextNode("（" + s.reading + "）"));
+    } else {
+      ex.appendChild(document.createTextNode("探索者未定"));
+    }
+    body.appendChild(ex);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+searchInput.addEventListener("input", renderScenarios);
+renderScenarios();
+var diceFace = document.getElementById("dice-face");
+var diceResult = document.getElementById("dice-result");
+var rolling = false;
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function rollDice(spec){
+  if (rolling) return;
+  var m = spec.match(/^(\d+)d(\d+)$/);
+  var count = parseInt(m[1], 10), sides = parseInt(m[2], 10);
+  function once(){
+    var rolls = [], total = 0;
+    for (var i = 0; i < count; i++){
+      var v = Math.floor(Math.random() * sides) + 1;
+      rolls.push(v); total += v;
+    }
+    return { rolls: rolls, total: total };
+  }
+  function finish(r){
+    diceFace.textContent = r.total;
+    diceFace.classList.remove("rolling");
+    var label = spec.toUpperCase() + " → " + r.total;
+    if (count > 1) label += "（" + r.rolls.join(" + ") + "）";
+    if (spec === "1d100" && r.total <= 5) label += "　✦ クリティカル級！";
+    else if (spec === "1d100" && r.total >= 96) label += "　……ファンブル級。";
+    diceResult.textContent = label;
+    rolling = false;
+  }
+  if (reduceMotion){ finish(once()); return; }
+  rolling = true;
+  diceFace.classList.add("rolling");
+  var ticks = 0;
+  var timer = setInterval(function(){
+    diceFace.textContent = once().total;
+    ticks++;
+    if (ticks >= 8){ clearInterval(timer); finish(once()); }
+  }, 60);
+}
+document.querySelectorAll(".dice-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){ rollDice(btn.getAttribute("data-dice")); });
+});
+</script>
+</body>
+</html>
