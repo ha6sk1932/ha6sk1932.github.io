@@ -45,6 +45,13 @@ h1,h2,h3{font-family:"M PLUS Rounded 1c","Zen Kaku Gothic New",sans-serif}
 a{color:var(--deep)}
 button,input{font:inherit}
 button{cursor:pointer;min-height:2.75rem}
+/* 画像保存の抑止：画像まわりだけに限定（本文の選択・リンク操作はそのまま） */
+img,.avatar,button.thumb,#lightbox-media{
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+img{-webkit-user-drag:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 nav{position:sticky;top:0;z-index:40;background:rgba(244,251,249,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
@@ -219,6 +226,7 @@ footer a{font-weight:700}
             if (!box) return;
             probe.className = "avatar-img";
             probe.alt = "";
+            probe.draggable = false;
             box.innerHTML = "";
             box.appendChild(probe);
           };
@@ -303,9 +311,9 @@ footer a{font-weight:700}
       <h3>周辺機器類</h3>
       <ul class="spec-list">
         <li>ヘッドセット（G335）</li>
-        <li>VRゴーグル（Quest3）</li>
+        <li>VRゴーグル（Quest3、VDにて使用）</li>
         <li>ハリトラXワイヤレス</li>
-        <li>板タブ</li>
+        <li>板タブ（intuos CTL-6100WL）</li>
       </ul>
     </div>
     <div class="card">
@@ -362,6 +370,17 @@ footer a{font-weight:700}
 <script>
 /* ============ データはここまで。以下は表示の仕組みです ============ */
 var STATUS_LABEL = { done:"通過済み", planned:"通過予定", dropped:"抱え落ち" };
+/* 画像まわりだけ右クリック・ドラッグ保存を抑止（ページ全体には効かせない） */
+function isProtectedImageArea(target){
+  return !!(target && target.closest &&
+    target.closest("img, .avatar, button.thumb, #lightbox-media"));
+}
+document.addEventListener("contextmenu", function(e){
+  if (isProtectedImageArea(e.target)) e.preventDefault();
+});
+document.addEventListener("dragstart", function(e){
+  if (isProtectedImageArea(e.target)) e.preventDefault();
+});
 function el(tag, cls, text){
   var n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -420,6 +439,7 @@ var lightboxImg = null;
 function openLightbox(s){
   if (!lightboxImg){
     lightboxImg = document.createElement("img");
+    lightboxImg.draggable = false;
     document.getElementById("lightbox-media").appendChild(lightboxImg);
   }
   lightboxImg.src = s.image;
@@ -464,6 +484,7 @@ function renderScenarios(){
       thumbImg.src = s.image;
       thumbImg.alt = (s.character || s.title) + "の立ち絵";
       thumbImg.loading = "lazy";
+      thumbImg.draggable = false;
       thumbImg.addEventListener("error", function(){
         thumbBtn.replaceWith(makePlaceholder());
       });
