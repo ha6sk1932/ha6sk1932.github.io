@@ -4,7 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="data:," />
+<!-- アイコンは assets/icon.png を置くと差し替わります（TOPのアイコンと共通） -->
+<link rel="icon" href="assets/icon.png" />
 <title>はるすけ｜TRPGプロフィール・シナリオ記録</title>
 <meta name="description" content="TRPGプレイヤーはるすけのプロフィール、通過シナリオ・探索者記録、使用環境と趣味のページ。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,7 +59,9 @@ header.hero{padding:54px 0 34px}
 .hero-grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,48px);align-items:center;position:relative;z-index:1}
 .avatar{width:clamp(132px,22vw,184px);aspect-ratio:1;border-radius:36% 64% 58% 42%/46% 42% 58% 54%;background:linear-gradient(145deg,#dff7ee,#cdeef7 58%,#e4e0ff);border:1px solid rgba(255,255,255,.95);box-shadow:0 20px 42px rgba(24,91,102,.18);display:flex;align-items:center;justify-content:center;animation:float 6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+.avatar{overflow:hidden}
 .avatar svg{width:78%;height:78%}
+.avatar-img{width:100%;height:100%;display:block;object-fit:cover}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:900;letter-spacing:.12em;color:var(--green);background:rgba(53,201,158,.14);border:1px solid rgba(53,201,158,.3);padding:3px 13px;border-radius:999px}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(53,201,158,.2)}
 .hero h1{font-size:clamp(2.5rem,7vw,4.4rem);line-height:1.15;margin:14px 0 2px;font-weight:800;letter-spacing:.02em}
@@ -152,10 +155,6 @@ dialog.lightbox::backdrop{background:rgba(11,43,50,.74);backdrop-filter:blur(7px
 .dice-btn{border:1.5px solid rgba(21,148,111,.45);color:var(--green);background:rgba(255,255,255,.7);border-radius:999px;padding:6px 18px;font-weight:900}
 .dice-btn:hover{background:var(--green);color:#fff}
 .dice-result{margin:0;font-weight:700;color:var(--muted)}
-details.guide{background:var(--glass);border:1px solid rgba(255,255,255,.9);border-radius:var(--radius);padding:6px 26px;box-shadow:0 12px 34px rgba(24,91,102,.08)}
-details.guide summary{font-weight:900;cursor:pointer;padding:16px 0;min-height:2.75rem;font-family:"M PLUS Rounded 1c",sans-serif}
-details.guide pre{background:rgba(13,60,70,.92);color:#d8f5ec;border-radius:16px;padding:18px;font-size:.85rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
-details.guide code{font-family:ui-monospace,"SF Mono",Menlo,monospace}
 footer{padding:54px 0 42px;color:var(--muted);font-size:.88rem;text-align:center}
 footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}
 footer a{font-weight:700}
@@ -195,7 +194,9 @@ footer a{font-weight:700}
   <div class="wrap">
     <div class="hero-card">
       <div class="hero-grid">
-        <div class="avatar" role="img" aria-label="灰色ボブヘアと緑の目をモチーフにした抽象アイコン">
+        <!-- アイコン差し替え：assets/icon.png を自分の画像で上書きすると自動で表示されます。
+             icon.png が無い間は下のプレースホルダ（イラスト）が表示されます。 -->
+        <div class="avatar" id="avatar" role="img" aria-label="はるすけのアイコン">
           <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <path d="M28 96c-4-34 2-62 32-62s36 28 32 62c-10 5-20-3-32-3s-22 8-32 3Z" fill="#9aa7b4"/>
             <ellipse cx="60" cy="68" rx="24" ry="27" fill="#f6e8dc"/>
@@ -209,6 +210,21 @@ footer a{font-weight:700}
             <circle cx="24" cy="42" r="3" fill="#19a7c7"/>
           </svg>
         </div>
+        <script>
+        /* assets/icon.png があればTOPアイコンに表示。無ければプレースホルダのまま。 */
+        (function(){
+          var probe = new Image();
+          probe.onload = function(){
+            var box = document.getElementById("avatar");
+            if (!box) return;
+            probe.className = "avatar-img";
+            probe.alt = "";
+            box.innerHTML = "";
+            box.appendChild(probe);
+          };
+          probe.src = "assets/icon.png";
+        })();
+        </script>
         <div>
           <span class="eyebrow">TRPG PLAYER / VRCHAT</span>
           <h1>はるすけ</h1>
@@ -317,19 +333,6 @@ footer a{font-weight:700}
   </div>
 </section>
 
-<section id="edit">
-  <div class="sec-head"><h2>編集メモ</h2><span class="en">HOW TO EDIT</span></div>
-  <details class="guide">
-    <summary>シナリオ記録・立ち絵を自分で追加・更新する方法</summary>
-    <p><code>js/data.js</code> の <code>SITE_DATA</code> の <code>scenarios</code> に、1件分のブロックをコピーして増やすだけで一覧・検索・件数表示に自動で反映されます。</p>
-    <pre><code>{ status: "done", title: "シナリオ名", ho: "HO1", character: "探索者名", reading: "よみがな", image: "assets/characters/tansakusha.png" },</code></pre>
-    <p><code>status</code> は <code>"done"</code>（通過済み）／<code>"planned"</code>（通過予定）／<code>"dropped"</code>（抱え落ち）のどれか。HOや探索者が未定のときは <code>ho: ""</code> のように空にしておけば表示されません。継続シナリオは <code>note: "継続"</code> を付けるとバッジが付きます。</p>
-    <h3 style="margin-top:20px">立ち絵の差し込み・差し替え</h3>
-    <p>① 立ち絵の画像ファイル（PNG／JPG／WebP。透過PNGがおすすめ）を <code>assets/characters/</code> フォルダに入れます。ファイル名は半角英数字が安全です（例：<code>assets/characters/shinomiya-kazu.png</code>）。</p>
-    <p>② そのシナリオの <code>image: ""</code> に、ファイルの場所を書きます：<code>image: "assets/characters/shinomiya-kazu.png"</code></p>
-    <p>カードには立ち絵の上部を中心に切り抜いて表示され、クリック（タップ）すると全身表示になります。差し替えは、同じファイル名で上書きするか、<code>image</code> のパスを新しいファイルに書き換えるだけです。<code>image: ""</code> のままなら「立ち絵未設定」の枠が表示されます。</p>
-  </details>
-</section>
 </main>
 
 <footer>
