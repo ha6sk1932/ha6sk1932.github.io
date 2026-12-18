@@ -13,7 +13,7 @@ var SITE_DATA = {
     { status:"done", title:"夏よ、攫って。", ho:"", character:"柳田 鋼", reading:"やなぎだ こう", image:"" },
     { status:"done", title:"アンダーテリング", ho:"HO2作家", character:"塩野 陸", reading:"しおの りく", image:"" },
     { status:"done", title:"革命乙女ローダンセ", ho:"HO1", character:"大野 沙織", reading:"おおの さおり", image:"" },
-    { status:"done", title:"四季送り", ho:"HO肆 冬", character:"白石 氷雨", reading:"しらいし ひさめ", image:"" },
+    { status:"done", title:"四季送り", ho:"HO肆 冬", character:"白石 氷雨", reading:"しらいし ひさめ", image:"assets/characters/02hisame" },
     { status:"done", title:"Wan！Day", ho:"HO人間", character:"桑染 克也", reading:"くわぞめ かつや", image:"" },
     { status:"done", title:"遺香廻り", ho:"HO2線香", character:"常盤 丁子", reading:"ときわ ちょうじ", image:"" },
     { status:"done", title:"ソープスクール", ho:"HO3先生は優しく話してくれる", character:"茜屋 真尋", reading:"あかねや まひろ", image:"" },
