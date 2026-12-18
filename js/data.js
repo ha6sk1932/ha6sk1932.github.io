@@ -45,7 +45,7 @@ var SITE_DATA = {
     { status:"done", title:"ただI LOVE YOU を言いたくて", ho:"", character:"", reading:"", image:"", note:"継続" },
     { status:"done", title:"SPACE", ho:"", character:"", reading:"", image:"", note:"継続" },
     { status:"done", title:"全部お前かよ", ho:"", character:"", reading:"", image:"", note:"継続" },
-    { status:"planned", title:"快刀乱魔", ho:"HO4月", character:"望月 愛衣", reading:"もちづき めい", image:"assets/characters/27ema.webp" },
+    { status:"planned", title:"快刀乱魔", ho:"HO4月", character:"望月 愛衣", reading:"もちづき めい", image:"" },
     { status:"planned", title:"不夜一夜", ho:"HO2ワインレッド", character:"零夜", reading:"れいや", image:"" },
     { status:"planned", title:"ロトアダクエスト", ho:"", character:"", reading:"", image:"" },
     { status:"planned", title:"ダズルコード", ho:"HO2", character:"", reading:"", image:"" },
