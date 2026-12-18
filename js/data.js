@@ -10,7 +10,7 @@
    ============================================================ */
 var SITE_DATA = {
   scenarios: [
-    { status:"done", title:"夏よ、攫って。", ho:"", character:"柳田 鋼", reading:"やなぎだ こう", image:"" },
+    { status:"done", title:"夏よ、攫って。", ho:"", character:"柳田 鋼", reading:"やなぎだ こう", image:""assets/characters/02hisame.png"" },
     { status:"done", title:"アンダーテリング", ho:"HO2作家", character:"塩野 陸", reading:"しおの りく", image:"" },
     { status:"done", title:"革命乙女ローダンセ", ho:"HO1", character:"大野 沙織", reading:"おおの さおり", image:"" },
     { status:"done", title:"四季送り", ho:"HO肆 冬", character:"白石 氷雨", reading:"しらいし ひさめ", image:"" },
