@@ -39,6 +39,7 @@ var SITE_DATA = {
     { status:"done", title:"ようこそ！迷冥市役所都市伝説課へ！", ho:"HO1", character:"木伐", reading:"きこり", image:"assets/characters/24kikori.webp" },
     { status:"done", title:"鰯と柊", ho:"HO1", character:"天城 透", reading:"あまぎ とおる", image:"assets/characters/25amagi.webp" },
     { status:"done", title:"恐怖！怪奇！実録！人喰い廃墟！ に行ってみたｗ", ho:"HO3 コメンテーター", character:"松本 みりあ", reading:"まつもと みりあ", image:"assets/characters/26matumoto.webp" },
+    { status:"done", title:"モーンガータの魔法使い", ho:"HO1 新入生", character:"エマ・ステラ", reading:"Emma Stella", image:"assets/characters/27ema.webp" }, 
     { status:"done", title:"ロールシャッハシンドローム", ho:"", character:"", reading:"", image:"", note:"継続" },
     { status:"done", title:"暑と寒", ho:"", character:"", reading:"", image:"", note:"継続" },
     { status:"done", title:"ただI LOVE YOU を言いたくて", ho:"", character:"", reading:"", image:"", note:"継続" },
